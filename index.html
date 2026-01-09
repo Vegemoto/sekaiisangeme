@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>世界遺産クイズゲーム</title>
+<style>
+  body { font-family: sans-serif; padding: 20px; background: #f5f5f5; }
+  #quiz-box { background: white; padding: 20px; border-radius: 10px; width: 400px; }
+  button { margin: 5px 0; width: 100%; padding: 10px; font-size: 16px; }
+  #result { margin-top: 20px; font-size: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>🌍 世界遺産クイズゲーム</h1>
+<div id="quiz-box">
+  <p id="question">読み込み中…</p>
+  <div id="choices"></div>
+  <p id="result"></p>
+</div>
+
+<script>
+const quizData = [
+  {
+    q: "マチュピチュがある国はどこ？",
+    choices: ["ペルー", "メキシコ", "ブラジル", "チリ"],
+    answer: "ペルー"
+  },
+  {
+    q: "アンコール・ワットがある国は？",
+    choices: ["タイ", "カンボジア", "ラオス", "ミャンマー"],
+    answer: "カンボジア"
+  },
+  {
+    q: "富士山が世界遺産に登録されたのは何年？",
+    choices: ["2011年", "2012年", "2013年", "2014年"],
+    answer: "2013年"
+  },
+  {
+    q: "ガラパゴス諸島が属する国は？",
+    choices: ["エクアドル", "コロンビア", "ペルー", "ボリビア"],
+    answer: "エクアドル"
+  }
+];
+
+let current = 0;
+
+function loadQuiz() {
+  const q = quizData[current];
+  document.getElementById("question").textContent = q.q;
+
+  const choicesDiv = document.getElementById("choices");
+  choicesDiv.innerHTML = "";
+
+  q.choices.forEach(choice => {
+    const btn = document.createElement("button");
+    btn.textContent = choice;
+    btn.onclick = () => checkAnswer(choice);
+    choicesDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(choice) {
+  const result = document.getElementById("result");
+  if (choice === quizData[current].answer) {
+    result.textContent = "⭕ 正解！";
+    result.style.color = "green";
+  } else {
+    result.textContent = "❌ 不正解… 正解は「" + quizData[current].answer + "」";
+    result.style.color = "red";
+  }
+
+  current++;
+  if (current < quizData.length) {
+    setTimeout(() => {
+      result.textContent = "";
+      loadQuiz();
+    }, 1200);
+  } else {
+    setTimeout(() => {
+      document.getElementById("quiz-box").innerHTML =
+        "<h2>ゲーム終了！</h2><p>おつかれさま！</p>";
+    }, 1200);
+  }
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>
